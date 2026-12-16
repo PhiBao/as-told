@@ -1,11 +1,16 @@
 import Link from "next/link";
+import { getCurrentUser } from "@/lib/auth-server";
 import { BrandMark } from "./BrandMark";
+import { SignOutButton } from "./SignOutButton";
 
-export function SiteHeader({
-  signedInEmail = null,
+export async function SiteHeader({
+  signedInEmail,
 }: {
   signedInEmail?: string | null;
 }) {
+  const email =
+    signedInEmail !== undefined ? signedInEmail : (await getCurrentUser())?.email ?? null;
+
   return (
     <header className="site-header">
       <div className="site-header-inner">
@@ -15,7 +20,7 @@ export function SiteHeader({
           <span className="brand-desc">Her recipe. Her voice. Not a guess.</span>
         </Link>
         <nav className="header-actions" aria-label="Account">
-          {signedInEmail ? (
+          {email ? (
             <>
               <Link className="header-link" href="/recipes">
                 My recipes
@@ -23,6 +28,7 @@ export function SiteHeader({
               <Link className="btn btn-primary" href="/create">
                 Make yours
               </Link>
+              <SignOutButton />
             </>
           ) : (
             <>
