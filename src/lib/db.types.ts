@@ -284,7 +284,58 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      complete_gap_answer_transcript: {
+        Args: {
+          p_embedding: string
+          p_passage_id: string
+          p_quote_text: string
+          p_retrieval_text: string
+          p_status: string
+        }
+        Returns: undefined
+      }
+      consume_rate_limit: {
+        Args: {
+          p_bucket_key: string
+          p_limit: number
+          p_window_seconds: number
+        }
+        Returns: boolean
+      }
+      create_gap_answer_passage: {
+        Args: {
+          p_audio_key: string
+          p_duration_ms: number
+          p_embedding: string
+          p_gap_question_id: string
+        }
+        Returns: string
+      }
+      finalize_recipe_passages: {
+        Args: { p_duration_ms: number; p_passages: Json; p_recipe_id: string }
+        Returns: number
+      }
+      match_passages: {
+        Args: {
+          p_match_count?: number
+          p_query_embedding: string
+          p_recipe_id: string
+        }
+        Returns: {
+          audio_key: string
+          chunk_index: number
+          end_ms: number
+          gap_question_id: string
+          id: string
+          kind: string
+          prompt_question: string
+          quote_text: string
+          similarity: number
+          start_ms: number
+          step_index: number
+          transcript_status: string
+        }[]
+      }
     }
     Enums: {
       [_ in never]: never
