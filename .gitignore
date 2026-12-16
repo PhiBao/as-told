@@ -12,3 +12,5 @@ validation/
 .DS_Store
 *.log
 *.tsbuildinfo
+
+/amplify.local.json
