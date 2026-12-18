@@ -1,6 +1,7 @@
 import { createAdminClient } from "@/lib/amplify-admin";
 import { requireUserApi } from "@/lib/auth-server";
 import { getTranscriptionJob } from "@/lib/aws/transcribe";
+import { finalizeRecipe, processingErrorCode } from "@/lib/ingest";
 import { HttpError, handleHttpError } from "@/lib/http";
 import { requireOwnedRecipe } from "@/lib/recipes";
 
@@ -39,11 +40,45 @@ export async function GET(
         .eq("id", recipe.id);
       return Response.json({ status: "failed", error: "transcription_failed" });
     }
-    if (jobStatus === "COMPLETED") {
-      // Finalization lands in T12; until then report the writing stage.
+    if (jobStatus !== "COMPLETED") {
+      return Response.json({ status: "processing", stage: "transcribing" });
+    }
+
+    // Job COMPLETED: atomically claim finalization, then run the pipeline.
+    const { data: claimed, error: claimError } = await admin
+      .from("recipes")
+      .update({ status: "finalizing", updated_at: new Date().toISOString() })
+      .eq("id", recipe.id)
+      .eq("status", "processing")
+      .select("id");
+    if (claimError) {
+      console.error(
+        JSON.stringify({ scope: "recipes.ingest.claim", code: claimError.code ?? "claim_failed", recipeId: recipe.id }),
+      );
+    }
+    if (!claimed || claimed.length === 0) {
+      const { data: fresh } = await admin.from("recipes").select("status,processing_error").eq("id", recipe.id).maybeSingle();
+      if (fresh?.status === "ready") return Response.json({ status: "ready", slug });
+      if (fresh?.status === "failed") {
+        return Response.json({ status: "failed", error: fresh.processing_error ?? "processing_failed" });
+      }
       return Response.json({ status: "processing", stage: "writing" });
     }
-    return Response.json({ status: "processing", stage: "transcribing" });
+
+    try {
+      await finalizeRecipe({ id: recipe.id, transcribe_job_name: recipe.transcribe_job_name });
+      return Response.json({ status: "ready", slug });
+    } catch (err) {
+      const code = processingErrorCode(err);
+      console.error(
+        JSON.stringify({ scope: "recipes.ingest", code, recipeId: recipe.id }),
+      );
+      await admin
+        .from("recipes")
+        .update({ status: "failed", processing_error: code, updated_at: new Date().toISOString() })
+        .eq("id", recipe.id);
+      return Response.json({ status: "failed", error: code });
+    }
   } catch (err) {
     return handleHttpError(err, "recipes.status");
   }

@@ -11,6 +11,7 @@ export class ApiError extends Error {
 export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(path, {
     credentials: "include",
+    cache: "no-store",
     headers: { "content-type": "application/json", ...(init?.headers ?? {}) },
     ...init,
   });

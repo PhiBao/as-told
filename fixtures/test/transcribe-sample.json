@@ -1,0 +1,26 @@
+{
+  "jobName": "fixture-transcribe-sample",
+  "status": "COMPLETED",
+  "results": {
+    "transcripts": [
+      {
+        "transcript": "Butter goes in first. Then the onions, nice and slow."
+      }
+    ],
+    "items": [
+      { "type": "pronunciation", "start_time": "0.000", "end_time": "0.400", "alternatives": [{ "content": "Butter", "confidence": "0.99" }] },
+      { "type": "pronunciation", "start_time": "0.420", "end_time": "0.600", "alternatives": [{ "content": "goes", "confidence": "0.99" }] },
+      { "type": "pronunciation", "start_time": "0.620", "end_time": "0.780", "alternatives": [{ "content": "in", "confidence": "0.99" }] },
+      { "type": "pronunciation", "start_time": "0.800", "end_time": "1.000", "alternatives": [{ "content": "first", "confidence": "0.98" }] },
+      { "type": "punctuation", "alternatives": [{ "content": ".", "confidence": "0.0" }] },
+      { "type": "pronunciation", "start_time": "1.300", "end_time": "1.600", "alternatives": [{ "content": "Then", "confidence": "0.99" }] },
+      { "type": "pronunciation", "start_time": "1.650", "end_time": "1.800", "alternatives": [{ "content": "the", "confidence": "0.99" }] },
+      { "type": "pronunciation", "start_time": "1.820", "end_time": "2.100", "alternatives": [{ "content": "onions", "confidence": "0.97" }] },
+      { "type": "punctuation", "alternatives": [{ "content": ",", "confidence": "0.0" }] },
+      { "type": "pronunciation", "start_time": "2.200", "end_time": "2.400", "alternatives": [{ "content": "nice", "confidence": "0.99" }] },
+      { "type": "pronunciation", "start_time": "2.420", "end_time": "2.600", "alternatives": [{ "content": "and", "confidence": "0.99" }] },
+      { "type": "pronunciation", "start_time": "2.620", "end_time": "2.900", "alternatives": [{ "content": "slow", "confidence": "0.99" }] },
+      { "type": "punctuation", "alternatives": [{ "content": ".", "confidence": "0.0" }] }
+    ]
+  }
+}
