@@ -558,3 +558,37 @@ a:hover {
   white-space: nowrap;
   border: 0;
 }
+
+/* Recipe layout: Ask first on mobile (right after the tape), sticky rail on desktop. */
+.recipe-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin-top: var(--space-10);
+}
+.recipe-grid > section {
+  order: 2;
+}
+.recipe-aside {
+  order: 1;
+}
+@media (min-width: 1024px) {
+  .recipe-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+  }
+  .recipe-grid > section,
+  .recipe-aside {
+    order: initial;
+  }
+  .recipe-aside {
+    position: sticky;
+    top: calc(var(--header-h) + 16px);
+  }
+}
+
+.demo-banner {
+  background: var(--honey-wash);
+  border-bottom: 1px solid var(--line);
+}

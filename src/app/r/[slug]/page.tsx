@@ -3,7 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createAdminClient } from "@/lib/amplify-admin";
 import { getCurrentUser } from "@/lib/auth-server";
+import { loadReadyView } from "@/lib/recipes";
 import { ProcessingStatus } from "@/components/ProcessingStatus";
+import { RecipeView } from "@/components/RecipeView";
 import { SiteFooter } from "@/components/Footer";
 import { SiteHeader } from "@/components/SiteHeader";
 
@@ -38,18 +40,13 @@ export default async function RecipePage({
   return (
     <>
       <SiteHeader signedInEmail={user?.email ?? null} />
-      <main id="content" className="wrap" style={{ paddingTop: 48, paddingBottom: 32 }}>
+      <main
+        id="content"
+        className="wrap"
+        style={{ paddingTop: recipe.status === "ready" ? 0 : 48, paddingBottom: 32 }}
+      >
         {recipe.status === "ready" ? (
-          <div className="card" style={{ maxWidth: 640, margin: "0 auto" }}>
-            <p className="eyebrow">Ready</p>
-            <h1 className="display" style={{ fontSize: 36, lineHeight: 1.1, margin: "10px 0 10px" }}>
-              {recipe.title}
-            </h1>
-            <p className="lead" style={{ marginTop: 0 }}>
-              As told by {recipe.cook_name}. The full cook-along page arrives
-              in a later build task.
-            </p>
-          </div>
+          <RecipeView view={await loadReadyView(admin, recipe)} />
         ) : isOwner && recipe.status === "draft" ? (
           <div className="card" style={{ maxWidth: 640, margin: "0 auto" }}>
             <p className="eyebrow">Setting the table</p>
