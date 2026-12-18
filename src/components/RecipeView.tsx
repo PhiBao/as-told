@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { DEMO_SAMPLE_QUESTIONS } from "@/lib/demo-config";
+import { DEMO_SAMPLE_QUESTIONS, DEMO_VOICE_NOTICE } from "@/lib/demo-config";
 import type { ReadyRecipeView } from "@/lib/recipes";
 import { RecipeInteractive } from "./RecipeInteractive";
 
@@ -36,6 +36,11 @@ export function RecipeView({
               Ask {recipe.cook_name} anything. She answers only from her recording — and tells you
               when she didn’t.{" "}
               <Link href="/kitchen/demo">Peek at the cook’s side →</Link>
+              {DEMO_VOICE_NOTICE ? (
+                <span style={{ display: "block", marginTop: 4, color: "var(--tomato-deep)", fontWeight: 600 }}>
+                  {DEMO_VOICE_NOTICE}
+                </span>
+              ) : null}
             </span>
           </div>
         </div>

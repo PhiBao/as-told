@@ -1,0 +1,17 @@
+{
+  "environment": "preview",
+  "recipeId": "6f319567-2c04-4e73-9511-30d7697c6c1f",
+  "slug": "sunday-sauce",
+  "title": "Sunday Sauce",
+  "cookName": "Ava",
+  "syntheticVoice": true,
+  "audioKey": "recipes/6f319567-2c04-4e73-9511-30d7697c6c1f/source.wav",
+  "transcribeJobName": "as-told-6f319567-1797601900921",
+  "transcribeStatus": "COMPLETED",
+  "finalizeStatus": "ready",
+  "durationMs": 189300,
+  "passageCount": 18,
+  "stepCount": 5,
+  "embeddingModel": "Qwen/Qwen3-Embedding-8B (Nebius TokenFactory, 1024 dims)",
+  "note": "First finalize attempt failed embedding_failed on a cold-start Nebius call; bounded retries were added to src/lib/nebius.ts and the retry via /process succeeded. Recipe then flagged is_demo=true, owner_id=null for the public demo."
+}

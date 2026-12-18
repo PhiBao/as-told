@@ -1,0 +1,11 @@
+{
+  "environment": "preview",
+  "slug": "sunday-sauce",
+  "syntheticVoice": true,
+  "steps": [
+    {"action": "ask butter question", "question": "How much butter goes in at the end?", "outcome": "answered", "matchType": "recording", "quoteExcerpt": "Off the heat, 2 knobs of butter, about 50 g, 2 decent knobs, let it melt through."},
+    {"action": "ask unanswered honey question", "question": "Can I use honey instead of sugar?", "outcome": "abstained", "gapId": "0edb9855-b90a-4c29-9e06-1c7917e4db73"},
+    {"action": "submit generated gap-answer clip via /api/kitchen/demo/answers/complete", "outcome": "pending transcript, then ready", "passageId": "e8d22169-2784-411f-b7fb-e3d9fb1aa4bc", "quoteExcerpt": "Oh honey for this one. No love, don't. It goes all sweet and strange like a barbecue sauce..."},
+    {"action": "re-ask honey question", "outcome": "answered", "matchType": "gap_exact"}
+  ]
+}

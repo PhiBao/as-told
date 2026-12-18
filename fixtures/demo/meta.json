@@ -1,0 +1,15 @@
+{
+  "slug": "sunday-sauce",
+  "title": "Sunday Sauce",
+  "cookFirstName": "Ava",
+  "synthetic": true,
+  "syntheticNotice": "SYNTHETIC_NOTICE.md",
+  "durationMs": 189300,
+  "transcribeJobName": "as-told-6f319567-1797601900921",
+  "generatedDate": "2026-12-18",
+  "ingestedAt": "2026-12-18T13:52:00Z",
+  "passageCount": 18,
+  "stepCount": 5,
+  "previewUrl": "https://preview-bqg6--as-told.amplify.app/r/sunday-sauce",
+  "consentRef": "consent.md (synthetic — no real person; see SYNTHETIC_NOTICE.md)"
+}

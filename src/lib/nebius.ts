@@ -37,35 +37,40 @@ export function toVectorLiteral(values: readonly number[]): string {
   return `[${values.map((v) => Number(v).toFixed(8)).join(",")}]`;
 }
 
-/** Embeds text (1024 dims, unit-normalized by the API). Throws embedding_failed on any failure. */
+/** Embeds text (1024 dims, unit-normalized by the API). Retries transient/cold-start failures a few times. Throws embedding_failed after exhausting attempts. */
 export async function embedText(text: string): Promise<number[]> {
-  let res: Response;
-  try {
-    res = await fetch(`${baseUrl()}/embeddings`, {
-      method: "POST",
-      headers: {
-        authorization: `Bearer ${apiKey()}`,
-        "content-type": "application/json",
-      },
-      body: JSON.stringify({ model: embedModel(), input: text, dimensions: EMBEDDING_DIMENSIONS }),
-      signal: AbortSignal.timeout(20000),
-    });
-  } catch {
-    throw new Error("embedding_failed");
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (attempt > 0) await new Promise((r) => setTimeout(r, attempt === 1 ? 1000 : 3000));
+    let res: Response;
+    try {
+      res = await fetch(`${baseUrl()}/embeddings`, {
+        method: "POST",
+        headers: {
+          authorization: `Bearer ${apiKey()}`,
+          "content-type": "application/json",
+        },
+        body: JSON.stringify({ model: embedModel(), input: text, dimensions: EMBEDDING_DIMENSIONS }),
+        signal: AbortSignal.timeout(25000),
+      });
+    } catch {
+      continue;
+    }
+    if (res.status >= 500 || res.status === 429) continue;
+    if (!res.ok) throw new Error("embedding_failed");
+    const data = (await res.json().catch(() => null)) as {
+      data?: { embedding?: unknown }[];
+    } | null;
+    const embedding = data?.data?.[0]?.embedding;
+    if (
+      !Array.isArray(embedding) ||
+      embedding.length !== EMBEDDING_DIMENSIONS ||
+      !embedding.every((v) => typeof v === "number" && Number.isFinite(v))
+    ) {
+      throw new Error("embedding_failed");
+    }
+    return embedding as number[];
   }
-  if (!res.ok) throw new Error("embedding_failed");
-  const data = (await res.json().catch(() => null)) as {
-    data?: { embedding?: unknown }[];
-  } | null;
-  const embedding = data?.data?.[0]?.embedding;
-  if (
-    !Array.isArray(embedding) ||
-    embedding.length !== EMBEDDING_DIMENSIONS ||
-    !embedding.every((v) => typeof v === "number" && Number.isFinite(v))
-  ) {
-    throw new Error("embedding_failed");
-  }
-  return embedding as number[];
+  throw new Error("embedding_failed");
 }
 
 export interface GateCandidate {
@@ -91,33 +96,38 @@ export async function gateChoose(question: string, candidates: GateCandidate[]):
     .map((c, i) => `${i + 1}. ${c.text}`)
     .join("\n")}`;
 
-  let res: Response;
-  try {
-    res = await fetch(`${baseUrl()}/chat/completions`, {
-      method: "POST",
-      headers: {
-        authorization: `Bearer ${apiKey()}`,
-        "content-type": "application/json",
-      },
-      body: JSON.stringify({
-        model: gateModel(),
-        temperature: 0,
-        max_tokens: 8,
-        messages: [
-          { role: "system", content: system },
-          { role: "user", content: user },
-        ],
-      }),
-      signal: AbortSignal.timeout(30000),
-    });
-  } catch {
-    throw new Error("gate_unavailable");
+  for (let attempt = 0; attempt < 2; attempt++) {
+    if (attempt > 0) await new Promise((r) => setTimeout(r, 1500));
+    let res: Response;
+    try {
+      res = await fetch(`${baseUrl()}/chat/completions`, {
+        method: "POST",
+        headers: {
+          authorization: `Bearer ${apiKey()}`,
+          "content-type": "application/json",
+        },
+        body: JSON.stringify({
+          model: gateModel(),
+          temperature: 0,
+          max_tokens: 8,
+          messages: [
+            { role: "system", content: system },
+            { role: "user", content: user },
+          ],
+        }),
+        signal: AbortSignal.timeout(30000),
+      });
+    } catch {
+      continue;
+    }
+    if (res.status >= 500 || res.status === 429) continue;
+    if (!res.ok) throw new Error("gate_unavailable");
+    const data = (await res.json().catch(() => null)) as {
+      choices?: { message?: { content?: unknown } }[];
+    } | null;
+    const content = data?.choices?.[0]?.message?.content;
+    if (typeof content !== "string") throw new Error("gate_unavailable");
+    return content.trim().toLowerCase();
   }
-  if (!res.ok) throw new Error("gate_unavailable");
-  const data = (await res.json().catch(() => null)) as {
-    choices?: { message?: { content?: unknown } }[];
-  } | null;
-  const content = data?.choices?.[0]?.message?.content;
-  if (typeof content !== "string") throw new Error("gate_unavailable");
-  return content.trim().toLowerCase();
+  throw new Error("gate_unavailable");
 }
