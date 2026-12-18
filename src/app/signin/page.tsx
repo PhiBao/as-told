@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth-server";
 import { SiteFooter } from "@/components/Footer";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SignInForm } from "./SignInForm";
+
+export const metadata: Metadata = { title: "Sign in" };
 
 export default async function SignInPage({
   searchParams,

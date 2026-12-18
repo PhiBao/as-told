@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { DEMO_SAMPLE_QUESTIONS } from "@/lib/demo-config";
 import type { ReadyRecipeView } from "@/lib/recipes";
@@ -6,9 +7,11 @@ import { RecipeInteractive } from "./RecipeInteractive";
 export function RecipeView({
   view,
   showTagline = false,
+  cookLinkSlot,
 }: {
   view: ReadyRecipeView;
   showTagline?: boolean;
+  cookLinkSlot?: ReactNode;
 }) {
   const { recipe } = view;
   const minutes = Math.max(1, Math.round(recipe.duration_ms / 60000));
@@ -61,6 +64,7 @@ export function RecipeView({
         <RecipeInteractive
           view={view}
           sampleQuestions={recipe.is_demo ? DEMO_SAMPLE_QUESTIONS : { answered: null, unanswered: null }}
+          cookLinkSlot={cookLinkSlot}
         />
       </div>
     </div>

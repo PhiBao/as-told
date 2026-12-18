@@ -1,7 +1,12 @@
+import type { Metadata } from "next";
 import { requireUserPage } from "@/lib/auth-server";
 import { SiteFooter } from "@/components/Footer";
 import { SiteHeader } from "@/components/SiteHeader";
 import { CreateForm } from "./CreateForm";
+
+export const metadata: Metadata = { title: "Make yours" };
+
+export const dynamic = "force-dynamic";
 
 export default async function CreatePage() {
   await requireUserPage("/create");

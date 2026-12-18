@@ -5,6 +5,7 @@ import { createAdminClient } from "@/lib/amplify-admin";
 import { getCurrentUser } from "@/lib/auth-server";
 import { loadReadyView } from "@/lib/recipes";
 import { ProcessingStatus } from "@/components/ProcessingStatus";
+import { CookLinkCard } from "@/components/CookLinkCard";
 import { RecipeView } from "@/components/RecipeView";
 import { SiteFooter } from "@/components/Footer";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -46,7 +47,14 @@ export default async function RecipePage({
         style={{ paddingTop: recipe.status === "ready" ? 0 : 48, paddingBottom: 32 }}
       >
         {recipe.status === "ready" ? (
-          <RecipeView view={await loadReadyView(admin, recipe)} />
+          <RecipeView
+            view={await loadReadyView(admin, recipe)}
+            cookLinkSlot={
+              isOwner && !recipe.is_demo ? (
+                <CookLinkCard slug={recipe.slug} cookName={recipe.cook_name} />
+              ) : undefined
+            }
+          />
         ) : isOwner && recipe.status === "draft" ? (
           <div className="card" style={{ maxWidth: 640, margin: "0 auto" }}>
             <p className="eyebrow">Setting the table</p>
