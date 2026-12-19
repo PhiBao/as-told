@@ -1,0 +1,11 @@
+PASS anon recipes demo-only: status=200 rows=1 slugs=sunday-sauce
+PASS anon passages demo-only: status=200 rows=19
+PASS anon recipe_invites blocked: status=401
+PASS anon ask_events blocked: status=401
+PASS anon rate_limit_buckets blocked: status=401
+PASS second user sign-in: signed in
+PASS second user recipes demo-only: rows=1 slugs=sunday-sauce
+PASS second user passages demo-only: rows=19
+PASS owner sees own private recipe: slug=integration-test-sauce
+PASS unauthenticated POST /api/recipes rejected: status=401
+RLS CHECK: PASS
