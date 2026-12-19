@@ -38,3 +38,11 @@ Before connecting integrations, each model was invoked once as root, per Amplify
 - Same Titan call in eu-west-1 returned the revealing message: `Your account is currently being verified. Verification normally takes less than 2 hours. Until your account is verified, you may not have access to this operation.`
 
 Inference: the account is in an anti-fraud/verification hold for Bedrock Runtime (a known new-account behavior; listing models works, invocation is blocked account-wide). Integration registration itself succeeded for both pinned models. The T07 spike retests invocation through the environment role; if verification has completed by then, the spike passes. If still blocked, founder actions are: open the Bedrock console playground once (accept any terms prompts), wait for verification, or open a support case per the error message. No workaround/stub is used in code.
+
+## Production environment (T20, 2026-12-18)
+
+- S3 integration `as-told-audio` also connected to production (same bucket).
+- Plain vars: `TRANSCRIBE_REGION=us-east-1`, `TRANSCRIBE_DATA_ACCESS_ROLE_ARN=arn:aws:iam::381492277789:role/as-told-transcribe-role`, `NEBIUS_BASE_URL=https://api.tokenfactory.nebius.com/v1`, `NEBIUS_EMBED_MODEL=Qwen/Qwen3-Embedding-8B`, `NEBIUS_GATE_MODEL=Qwen/Qwen3-30B-A3B-Instruct-2507`.
+- Secrets: `TOKENFACTORY_API_KEY`, `RATE_LIMIT_SALT` (fresh random value for production; values never printed/committed).
+- Environment role: `as-told-env-role` attached with `--role-permissions-mode full` (same least-privilege role/policies as preview, committed under `infra/iam/`).
+- No `SPIKE_SECRET` in production (spike route deleted in T12).

@@ -1,0 +1,13 @@
+{
+  "environment": "production",
+  "productionUrl": "https://as-told.amplify.app",
+  "slug": "sunday-sauce",
+  "syntheticVoice": true,
+  "steps": [
+    {"action": "ask butter question (logged out)", "question": "How much butter goes in at the end?", "outcome": "answered", "matchType": "recording", "quoteExcerpt": "Off the heat, 2 knobs of butter, about 50 g, 2 decent knobs, let it melt through."},
+    {"action": "ask unanswered honey question (logged out)", "question": "Can I use honey instead of sugar?", "outcome": "abstained", "gapId": "bb144ff0-de66-4c54-8069-94c73749e708"},
+    {"action": "submit generated gap-answer clip via /api/kitchen/demo/answers/complete", "outcome": "pending transcript, then ready on poll 2", "passageId": "ecd723ef-7713-40ce-a012-e695c140d763"},
+    {"action": "re-ask honey question (logged out)", "outcome": "answered", "matchType": "gap_exact", "quoteExcerpt": "Oh honey for this one. No love, don't. It goes all sweet and strange like a barbecue sauce..."}
+  ],
+  "homePageVerified": "Logged-out GET / returns demo recipe with synthetic-voice notice and sample chips."
+}
