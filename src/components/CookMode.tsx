@@ -62,6 +62,7 @@ export function CookMode({ view }: { view: ReadyRecipeView }) {
 
   return (
     <div>
+      <h1 className="sr-only">Cook along: {recipe.title}</h1>
       <div
         style={{
           display: "flex",
