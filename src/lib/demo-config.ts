@@ -3,7 +3,10 @@ export const DEMO_SAMPLE_QUESTIONS: {
   unanswered: string | null;
 } = {
   answered: "How much butter goes in at the end?",
-  unanswered: "Can I use honey instead of sugar?",
+  // Genuinely absent from the demo recording (verified: no wine mentioned) so
+  // the chip demonstrates honest abstention. The honey question is answered
+  // (seeded gap) and is shown as the "Answered later" card instead.
+  unanswered: "Should I add red wine to the sauce?",
 };
 
 /**

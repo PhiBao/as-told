@@ -72,7 +72,7 @@ export function RecipeInteractive({
             player={player}
             sampleQuestions={sampleQuestions}
           />
-          <GapList gaps={gaps} cookName={recipe.cook_name} />
+          <GapList gaps={gaps} cookName={recipe.cook_name} player={player} />
           {cookLinkSlot}
         </div>
       </div>

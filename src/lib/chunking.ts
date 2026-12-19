@@ -4,12 +4,12 @@ import { tokensToText } from "./transcribe";
 export const SENTENCE_PAUSE_MS = 2000;
 export const TINY_SENTENCE_WORDS = 4;
 export const TINY_MERGE_GAP_MS = 1200;
-export const MAX_PASSAGE_WORDS = 35;
-export const MAX_PASSAGE_MS = 18000;
+export const MAX_PASSAGE_WORDS = 24;
+export const MAX_PASSAGE_MS = 14000;
 export const PASSAGE_GAP_MS = 2500;
 export const STEP_PAUSE_MS = 2500;
-export const MAX_STEP_MS = 35000;
-export const MAX_STEP_PASSAGES = 4;
+export const MAX_STEP_MS = 22000;
+export const MAX_STEP_PASSAGES = 3;
 
 export interface PassageDraft {
   chunk_index: number;
@@ -71,7 +71,7 @@ function mergeTinySentences(sentences: WordToken[][]): WordToken[][] {
 
 function splitLongSentence(sentence: readonly WordToken[]): WordToken[][] {
   if (sentence.length <= MAX_PASSAGE_WORDS) return [sentence.slice()];
-  const TARGET = 25;
+  const TARGET = 14;
   const MIN_PART = 8;
   const MAX_PART = MAX_PASSAGE_WORDS;
 

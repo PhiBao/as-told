@@ -250,7 +250,7 @@ export function CreateForm() {
         </div>
       </div>
       <p className="field-help" style={{ marginTop: 16 }}>
-        We use Amazon Transcribe to write down her words and Amazon Bedrock to find the right
+        We use Amazon Transcribe to write down her words and Nebius TokenFactory embeddings to find the right
         passage. We never generate her voice or invent what she said.
       </p>
     </form>

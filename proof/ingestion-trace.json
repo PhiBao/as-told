@@ -10,8 +10,8 @@
   "transcribeStatus": "COMPLETED",
   "finalizeStatus": "ready",
   "durationMs": 189300,
-  "passageCount": 18,
-  "stepCount": 5,
+  "passageCount": 27,
+  "stepCount": 9,
   "embeddingModel": "Qwen/Qwen3-Embedding-8B (Nebius TokenFactory, 1024 dims)",
-  "note": "First finalize attempt failed embedding_failed on a cold-start Nebius call; bounded retries were added to src/lib/nebius.ts and the retry via /process succeeded. Recipe then flagged is_demo=true, owner_id=null for the public demo."
+  "note": "First finalize attempt failed embedding_failed on a cold-start Nebius call; bounded retries were added to src/lib/nebius.ts and the retry via /process succeeded. Recipe then flagged is_demo=true, owner_id=null for the public demo. Re-chunked 2026-12-19 with tighter passage/step constants (27 passages / 9 steps); eval re-run PASS."
 }

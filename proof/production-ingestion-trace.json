@@ -12,9 +12,10 @@
   "transcribeStatus": "COMPLETED",
   "finalizeStatus": "ready",
   "durationMs": 189300,
-  "passageCount": 18,
-  "stepCount": 5,
+  "passageCount": 27,
+  "stepCount": 9,
   "embeddedCount": 18,
   "embeddingModel": "Qwen/Qwen3-Embedding-8B (Nebius TokenFactory, 1024 dims)",
-  "seedMethod": "Real API flow via production owner session cookie constructed headlessly (backend sign-in + base64url session jar matching SDK format): POST /api/recipes -> upload-url -> direct S3 PUT -> POST /process -> GET /status polls to ready; then SQL is_demo=true, owner_id=null. Same ingest code path as preview."
+  "seedMethod": "Real API flow via production owner session cookie constructed headlessly (backend sign-in + base64url session jar matching SDK format): POST /api/recipes -> upload-url -> direct S3 PUT -> POST /process -> GET /status polls to ready; then SQL is_demo=true, owner_id=null. Same ingest code path as preview.",
+  "note": " Re-chunked 2026-12-19 with tighter passage/step constants (27 passages / 9 steps); eval re-run PASS."
 }

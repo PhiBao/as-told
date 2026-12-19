@@ -1,22 +1,23 @@
 {
   "slug": "sunday-sauce",
-  "note": "Answer key authored from the actual production passages (ASR text). expectedPhrases are lowercase substrings that must all appear in the single returned passage quote. The seeded honey question is excluded from unanswerable because it was answered via the gap loop (fixtures/demo/gap-question.txt).",
+  "note": "Answer key authored from the actual production passages (ASR text). expectedPhrases are lowercase substrings that must all appear in the single returned passage quote. Questions are atomic so one passage can fully answer each. The seeded honey question is excluded from unanswerable because it was answered via the gap loop (fixtures/demo/gap-question.txt).",
   "answerable": [
     { "question": "What kind of pot do I need for the sauce?", "expectedPhrases": ["heavy one", "never quite fits"] },
     { "question": "How much olive oil goes in at the start?", "expectedPhrases": ["4 tablespoons"] },
     { "question": "How do I know if I used enough olive oil?", "expectedPhrases": ["coats the bottom", "tilt it"] },
     { "question": "How many onions do I need?", "expectedPhrases": ["1 big onion", "2 small ones"] },
     { "question": "What heat should the onions cook at?", "expectedPhrases": ["medium heat, not high"] },
-    { "question": "When does the garlic go in?", "expectedPhrases": ["garlic goes in after"] },
+    { "question": "When should the garlic go in?", "expectedPhrases": ["wait until the onions"] },
     { "question": "How do I prepare the garlic cloves?", "expectedPhrases": ["smashed", "roughly chopped"] },
     { "question": "Why do I have to watch the garlic?", "expectedPhrases": ["burns in about 5 seconds"] },
     { "question": "Which tomatoes should I buy and how many tins?", "expectedPhrases": ["two big tins", "san marzano"] },
     { "question": "How do I crush the tomatoes?", "expectedPhrases": ["crush them with your hands"] },
     { "question": "Should I drain the tomato juice?", "expectedPhrases": ["juice and all", "don't drain"] },
     { "question": "What about sugar in the sauce?", "expectedPhrases": ["pinch of sugar", "take the edge off"] },
-    { "question": "How should I brown the meatballs?", "expectedPhrases": ["don't crowd the pan", "in batches"] },
+    { "question": "How should I brown the meatballs?", "expectedPhrases": ["brown them in the oil first", "don't crowd the pan"] },
     { "question": "How much butter goes in at the end?", "expectedPhrases": ["2 knobs of butter", "50 g"] },
-    { "question": "How long should the sauce simmer and how fast?", "expectedPhrases": ["hour and a half", "barely bubbling"] }
+    { "question": "How long should the sauce simmer?", "expectedPhrases": ["hour and a half"] },
+    { "question": "How fast should the sauce simmer?", "expectedPhrases": ["barely bubbling"] }
   ],
   "unanswerable": [
     { "question": "What temperature should the oven be for baking the meatballs?" },

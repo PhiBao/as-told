@@ -7,7 +7,7 @@ Fact unless labeled. Measured 2026-12-19.
 - **Amplify Gen 3 plan: Basic, $0/month.** The app was created on the default Basic plan and never upgraded (Pro/Pro Plus not purchased). Basic allowances pause resources at limits instead of billing overage. Source: `docs.aws.amazon.com/amplify/latest/userguide/pricing.html`.
 - **AWS account:** Paid account plan, ACTIVE, with **$150.42 remaining credits** (`aws freetier get-account-plan-state`, 2026-12-19; up $20.00 from the $130.42 measured at discovery — the “Deploy a full-stack web app with AWS Amplify” activity credit landed after our deploys). Credits absorb eligible charges; they are a buffer, not required for the app to run on Basic.
 - **Monthly budget guardrail:** “My Monthly Cost Budget” $10/month (`aws budgets describe-budgets`): **actual spend $0.001**, forecast $0.121 at measurement time. Basically everything so far was covered by free allowances/credits.
-- **Production usage to date:** 23 logged asks, 19 passages (18 recipe + 1 gap answer), 1 recipe, 6 gap questions (`ask_events`/DB counts, 2026-12-19). Transcribe usage: a handful of short jobs (test fixtures + demo ingestion + answer clips), each well under a minute-to-three-minutes of audio.
+- **Production usage to date:** 23 logged asks, 28 passages (27 recipe + 1 gap answer), 1 recipe, 1 answered gap after demo cleanup (`ask_events`/DB counts, 2026-12-19). Transcribe usage: a handful of short jobs (test fixtures + demo ingestion + answer clips), each well under a minute-to-three-minutes of audio.
 
 ## Nebius TokenFactory side (embeddings + gate)
 

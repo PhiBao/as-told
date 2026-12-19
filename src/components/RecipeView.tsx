@@ -48,7 +48,7 @@ export function RecipeView({
 
       <div className="wrap" style={{ paddingLeft: 0, paddingRight: 0 }}>
         <p className="eyebrow">
-          {recipe.title} · {minutes} min listen
+          Recipe · {minutes} min listen · {view.steps.length} steps
         </p>
         <h1
           className="display"

@@ -389,6 +389,28 @@ a:hover {
   .voice-tape {
     min-height: 60px;
   }
+  .site-header-inner {
+    padding-left: 16px;
+    padding-right: 16px;
+    gap: 8px;
+  }
+  .brand-word {
+    font-size: 20px;
+    white-space: nowrap;
+  }
+  .header-actions {
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .header-actions .btn {
+    padding: 0 12px;
+    min-height: 40px;
+    white-space: nowrap;
+  }
+  .header-link {
+    padding: 0 6px;
+    white-space: nowrap;
+  }
 }
 .tape-play {
   flex: 0 0 auto;

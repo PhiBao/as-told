@@ -8,11 +8,12 @@
   "transcribeJobName": "as-told-6f319567-1797601900921",
   "generatedDate": "2026-12-18",
   "ingestedAt": "2026-12-18T13:52:00Z",
-  "passageCount": 18,
-  "stepCount": 5,
+  "passageCount": 27,
+  "stepCount": 9,
   "previewUrl": "https://preview-bqg6--as-told.amplify.app/r/sunday-sauce",
   "consentRef": "consent.md (synthetic \u2014 no real person; see SYNTHETIC_NOTICE.md)",
   "productionSlug": "sunday-sauce",
   "productionUrl": "https://as-told.amplify.app/r/sunday-sauce",
-  "productionTranscribeJobName": "as-told-230c3af7-1797649711890"
+  "productionTranscribeJobName": "as-told-230c3af7-1797649711890",
+  "rechunkedAt": "2026-12-19"
 }

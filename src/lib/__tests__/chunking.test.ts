@@ -38,16 +38,16 @@ describe("chunkTokens", () => {
     expect(result.passages[0]!.quote_text).toContain("Yes. Then we wait patiently.");
   });
 
-  it("splits a >35 word sentence near 25 words at a comma", () => {
+  it("splits a >24 word sentence near 14 words at a comma", () => {
     const words = Array.from({ length: 40 }, (_, i) => `w${i}`);
-    words[24] = "w24,";
+    words[13] = "w13,";
     words[39] = "w39.";
     const tokens = sentence(words, 0, 150, 30);
     const result = chunkTokens(tokens);
-    expect(result.passages.length).toBe(2);
-    expect(result.passages[0]!.quote_text.endsWith("w24,")).toBe(true);
-    expect(result.passages[0]!.quote_text.split(" ")).toHaveLength(25);
-    expect(result.passages[1]!.quote_text.split(" ")).toHaveLength(15);
+    expect(result.passages.length).toBeGreaterThanOrEqual(2);
+    expect(result.passages.every((p) => p.quote_text.split(" ").length <= 24)).toBe(true);
+    expect(result.passages[0]!.quote_text.endsWith("w13,")).toBe(true);
+    expect(result.passages[0]!.quote_text.split(" ")).toHaveLength(14);
   });
 
   it("creates a new step after a pause of at least 2500ms between passages", () => {
@@ -61,25 +61,23 @@ describe("chunkTokens", () => {
     expect(result.stepsCount).toBe(2);
   });
 
-  it("caps steps at 4 passages", () => {
-    // Five one-sentence passages separated by 3000ms pauses (>2000 splits,
-    // <2500 would merge passages; use 2600 pause -> new passage AND step would
-    // also break by pause). Instead use long sentences so passages stay apart:
-    // each sentence is 20 words (~5s) with a 2100ms gap: sentence split, passage
-    // merge allowed (gap<=2500, words<=35) would merge... so use 30-word
-    // sentences: two cannot merge (60>35), gap 2100 (<2500, no step pause break).
+  it("caps steps at 3 passages", () => {
+    // Five 20-word sentences with 2100ms gaps: sentence split (pause>2000),
+    // passages stay separate (two sentences = 40 words > 24 max), and the
+    // 2100ms gap is below the 2500ms step-pause break, so only the
+    // MAX_STEP_PASSAGES=3 cap (and step duration) can force new steps.
     const parts: WordToken[] = [];
     let t = 0;
     for (let s = 0; s < 5; s++) {
-      const words = Array.from({ length: 30 }, (_, i) => `s${s}w${i}`);
-      words[29] = `s${s}w29.`;
+      const words = Array.from({ length: 20 }, (_, i) => `s${s}w${i}`);
+      words[19] = `s${s}w19.`;
       const sent = sentence(words, t, 150, 30);
       parts.push(...sent);
       t = endOf(sent) + 2100;
     }
     const result = chunkTokens(parts);
     expect(result.passages.length).toBe(5);
-    expect(result.passages.map((p) => p.step_index)).toEqual([1, 1, 1, 1, 2]);
+    expect(result.passages.map((p) => p.step_index)).toEqual([1, 1, 1, 2, 2]);
   });
 
   it("uses verbatim joined text with ms boundaries", () => {
