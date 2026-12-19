@@ -1,0 +1,186 @@
+[
+    {
+        "question_text": "How many calories are in one serving of the finished sauce?",
+        "outcome": "abstained",
+        "match_type": null,
+        "top_similarity": "0.4858714648561806",
+        "latency_ms": "2945",
+        "created_at": "2026-12-19 03:12:12.490343+00"
+    },
+    {
+        "question_text": "What wine pairs well with this sauce?",
+        "outcome": "abstained",
+        "match_type": null,
+        "top_similarity": "0.5350946825855935",
+        "latency_ms": "1289",
+        "created_at": "2026-12-19 03:12:08.672442+00"
+    },
+    {
+        "question_text": "Can I make this in a slow cooker overnight?",
+        "outcome": "abstained",
+        "match_type": null,
+        "top_similarity": "0.5636757428066361",
+        "latency_ms": "5454",
+        "created_at": "2026-12-19 03:12:06.484085+00"
+    },
+    {
+        "question_text": "How long do I cook the pasta itself?",
+        "outcome": "abstained",
+        "match_type": null,
+        "top_similarity": "0.636916198546661",
+        "latency_ms": "1239",
+        "created_at": "2026-12-19 03:11:59.875055+00"
+    },
+    {
+        "question_text": "What temperature should the oven be for baking the meatballs?",
+        "outcome": "abstained",
+        "match_type": null,
+        "top_similarity": "0.5323651154258926",
+        "latency_ms": "2089",
+        "created_at": "2026-12-19 03:11:57.767887+00"
+    },
+    {
+        "question_text": "How long should the sauce simmer and how fast?",
+        "outcome": "answered",
+        "match_type": "recording",
+        "top_similarity": "0.7836370258980361",
+        "latency_ms": "615",
+        "created_at": "2026-12-19 03:11:54.77419+00"
+    },
+    {
+        "question_text": "How much butter goes in at the end?",
+        "outcome": "answered",
+        "match_type": "recording",
+        "top_similarity": "0.6397911739598351",
+        "latency_ms": "2493",
+        "created_at": "2026-12-19 03:11:53.283302+00"
+    },
+    {
+        "question_text": "How should I brown the meatballs?",
+        "outcome": "answered",
+        "match_type": "recording",
+        "top_similarity": "0.7141870685927325",
+        "latency_ms": "3626",
+        "created_at": "2026-12-19 03:11:49.900438+00"
+    },
+    {
+        "question_text": "What about sugar in the sauce?",
+        "outcome": "answered",
+        "match_type": "recording",
+        "top_similarity": "0.6364630894108949",
+        "latency_ms": "1403",
+        "created_at": "2026-12-19 03:11:45.173791+00"
+    },
+    {
+        "question_text": "Should I drain the tomato juice?",
+        "outcome": "answered",
+        "match_type": "recording",
+        "top_similarity": "0.7084507172376345",
+        "latency_ms": "1969",
+        "created_at": "2026-12-19 03:11:42.6453+00"
+    },
+    {
+        "question_text": "How do I crush the tomatoes?",
+        "outcome": "answered",
+        "match_type": "recording",
+        "top_similarity": "0.7016568957771734",
+        "latency_ms": "1632",
+        "created_at": "2026-12-19 03:11:39.537535+00"
+    },
+    {
+        "question_text": "Which tomatoes should I buy and how many tins?",
+        "outcome": "answered",
+        "match_type": "recording",
+        "top_similarity": "0.6967802436119274",
+        "latency_ms": "1718",
+        "created_at": "2026-12-19 03:11:37.037763+00"
+    },
+    {
+        "question_text": "Why do I have to watch the garlic?",
+        "outcome": "answered",
+        "match_type": "recording",
+        "top_similarity": "0.7692318879642408",
+        "latency_ms": "804",
+        "created_at": "2026-12-19 03:11:34.445683+00"
+    },
+    {
+        "question_text": "How do I prepare the garlic cloves?",
+        "outcome": "answered",
+        "match_type": "recording",
+        "top_similarity": "0.7278206565326651",
+        "latency_ms": "5075",
+        "created_at": "2026-12-19 03:11:32.737476+00"
+    },
+    {
+        "question_text": "When does the garlic go in?",
+        "outcome": "answered",
+        "match_type": "recording",
+        "top_similarity": "0.7552818139149383",
+        "latency_ms": "7153",
+        "created_at": "2026-12-19 03:11:26.741597+00"
+    },
+    {
+        "question_text": "What heat should the onions cook at?",
+        "outcome": "answered",
+        "match_type": "recording",
+        "top_similarity": "0.6865697707703644",
+        "latency_ms": "1383",
+        "created_at": "2026-12-19 03:11:18.455642+00"
+    },
+    {
+        "question_text": "How many onions do I need?",
+        "outcome": "answered",
+        "match_type": "recording",
+        "top_similarity": "0.8298105248752397",
+        "latency_ms": "4302",
+        "created_at": "2026-12-19 03:11:16.165432+00"
+    },
+    {
+        "question_text": "How do I know if I used enough olive oil?",
+        "outcome": "answered",
+        "match_type": "recording",
+        "top_similarity": "0.7263480318162397",
+        "latency_ms": "701",
+        "created_at": "2026-12-19 03:11:10.715063+00"
+    },
+    {
+        "question_text": "How much olive oil goes in at the start?",
+        "outcome": "answered",
+        "match_type": "recording",
+        "top_similarity": "0.7223781016323739",
+        "latency_ms": "613",
+        "created_at": "2026-12-19 03:11:09.102761+00"
+    },
+    {
+        "question_text": "What kind of pot do I need for the sauce?",
+        "outcome": "answered",
+        "match_type": "recording",
+        "top_similarity": "0.7037359476089478",
+        "latency_ms": "2501",
+        "created_at": "2026-12-19 03:11:07.593602+00"
+    },
+    {
+        "question_text": "Can I use honey instead of sugar?",
+        "outcome": "answered",
+        "match_type": "gap_exact",
+        "top_similarity": null,
+        "latency_ms": "76",
+        "created_at": "2026-12-19 03:10:26.672046+00"
+    },
+    {
+        "question_text": "Can I use honey instead of sugar?",
+        "outcome": "abstained",
+        "match_type": null,
+        "top_similarity": "0.5626603868002068",
+        "latency_ms": "2138",
+        "created_at": "2026-12-19 03:10:02.33352+00"
+    },
+    {
+        "question_text": "How much butter goes in at the end?",
+        "outcome": "answered",
+        "match_type": "recording",
+        "top_similarity": "0.6392751981123939",
+        "latency_ms": "847",
+        "created_at": "2026-12-19 03:09:59.30289+00"
+    }
+]

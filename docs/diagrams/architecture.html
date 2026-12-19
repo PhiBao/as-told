@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>As Told — architecture</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,600&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #F5EDE0;
+      --color-ink: #241C18;
+      --color-muted: #5C4D44;
+      --color-accent: #B9372A;
+      --font-sans: 'Instrument Sans', system-ui, sans-serif;
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Architecture · As Told</p>
+    <h1>How a question gets an answer — and how a gap closes</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-title architecture-desc">
+        <title id="architecture-title">As Told architecture</title>
+        <desc id="architecture-desc">Browser clients talk to a Next.js app on AWS Amplify Gen 3; the app stores passages in Postgres with pgvector and audio in S3, calls Amazon Transcribe for word timestamps, and Nebius TokenFactory for embeddings and the answerability gate. Only the cook's recorded words are ever played back.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5C4D44"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#B9372A"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1E5E63"/></marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#F5EDE0"/>
+
+        <!-- Zone: AWS Amplify Gen 3 (free Basic tier) -->
+        <rect x="260" y="110" width="440" height="380" rx="8" fill="rgba(36,28,24,0.02)" stroke="rgba(36,28,24,0.18)" stroke-width="0.8"/>
+        <rect x="300" y="102" width="196" height="16" rx="2" fill="#F5EDE0"/>
+        <text x="398" y="113" fill="#5C4D44" font-size="9" font-family="'IBM Plex Mono', monospace" text-anchor="middle" letter-spacing="0.14em">AWS AMPLIFY GEN 3 · BASIC $0</text>
+
+        <!-- Arrows (drawn before boxes) -->
+        <!-- Browser -> App (HTTPS) -->
+        <path d="M 220 268 H 292 Q 300 268 300 260 V 230 Q 300 222 308 222 H 376" fill="none" stroke="#1E5E63" stroke-width="1.4" marker-end="url(#arrow-link)"/>
+        <!-- App -> Transcribe (batch job, same row) -->
+        <line x1="584" y1="206" x2="756" y2="206" stroke="#5C4D44" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <!-- App -> Nebius (embed + gate, elbow down) -->
+        <path d="M 584 234 H 668 Q 676 234 676 242 V 362 Q 676 370 684 370 H 756" fill="none" stroke="#5C4D44" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <!-- App -> Postgres (down, L-bend) -->
+        <path d="M 470 256 V 296 Q 470 304 462 304 H 393 Q 385 304 385 312 V 336" fill="none" stroke="#B9372A" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+        <!-- App -> S3 (down, L-bend) -->
+        <path d="M 520 256 V 296 Q 520 304 528 304 H 582 Q 590 304 590 312 V 336" fill="none" stroke="#5C4D44" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <!-- Browser -> App dashed return (presigned playback) -->
+        <path d="M 220 292 H 264 Q 272 292 272 284 V 252 Q 272 244 280 244 H 376" fill="none" stroke="#5C4D44" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+
+        <!-- Arrow labels with masks -->
+        <rect x="308" y="232" width="52" height="14" fill="#F5EDE0"/>
+        <text x="334" y="243" fill="#1E5E63" font-size="9" font-family="'IBM Plex Mono', monospace" text-anchor="middle" letter-spacing="0.1em">HTTPS</text>
+        <rect x="648" y="186" width="76" height="14" fill="#F5EDE0"/>
+        <text x="686" y="197" fill="#5C4D44" font-size="9" font-family="'IBM Plex Mono', monospace" text-anchor="middle" letter-spacing="0.1em">BATCH JOB</text>
+        <rect x="580" y="336" width="88" height="14" fill="#F5EDE0"/>
+        <text x="624" y="347" fill="#5C4D44" font-size="9" font-family="'IBM Plex Mono', monospace" text-anchor="middle" letter-spacing="0.1em">EMBED + GATE</text>
+        <rect x="398" y="283" width="64" height="14" fill="#F5EDE0"/>
+        <text x="430" y="294" fill="#B9372A" font-size="9" font-family="'IBM Plex Mono', monospace" text-anchor="middle" letter-spacing="0.1em">DATA API</text>
+
+        <!-- Browser node -->
+        <rect x="40" y="236" width="180" height="72" rx="6" fill="#FFF8EC" stroke="#241C18" stroke-width="1.2"/>
+        <rect x="40" y="236" width="44" height="16" rx="2" fill="#241C18"/>
+        <text x="62" y="247" fill="#FFF8EC" font-size="8" font-family="'IBM Plex Mono', monospace" text-anchor="middle" letter-spacing="0.12em">USER</text>
+        <text x="130" y="278" fill="#241C18" font-size="15" font-family="'Instrument Sans', sans-serif" font-weight="600" text-anchor="middle">Cook + asker phones</text>
+        <text x="130" y="296" fill="#5C4D44" font-size="9" font-family="'IBM Plex Mono', monospace" text-anchor="middle">pages · mic · playback</text>
+
+        <!-- App node (focal) -->
+        <rect x="380" y="180" width="200" height="76" rx="6" fill="#F5DCD4" stroke="#B9372A" stroke-width="1.4"/>
+        <rect x="380" y="180" width="52" height="16" rx="2" fill="#B9372A"/>
+        <text x="406" y="191" fill="#FFF8EC" font-size="8" font-family="'IBM Plex Mono', monospace" text-anchor="middle" letter-spacing="0.12em">APP</text>
+        <text x="480" y="222" fill="#241C18" font-size="15" font-family="'Instrument Sans', sans-serif" font-weight="600" text-anchor="middle">Next.js on Amplify</text>
+        <text x="480" y="240" fill="#5C4D44" font-size="9" font-family="'IBM Plex Mono', monospace" text-anchor="middle">pages · API routes · server auth</text>
+
+        <!-- Postgres node -->
+        <rect x="290" y="340" width="190" height="76" rx="6" fill="#FFF8EC" stroke="#241C18" stroke-width="1.2"/>
+        <rect x="290" y="340" width="52" height="16" rx="2" fill="#241C18"/>
+        <text x="316" y="351" fill="#FFF8EC" font-size="8" font-family="'IBM Plex Mono', monospace" text-anchor="middle" letter-spacing="0.12em">STORE</text>
+        <text x="385" y="382" fill="#241C18" font-size="15" font-family="'Instrument Sans', sans-serif" font-weight="600" text-anchor="middle">Postgres + pgvector</text>
+        <text x="385" y="400" fill="#5C4D44" font-size="9" font-family="'IBM Plex Mono', monospace" text-anchor="middle">passages · gaps · RLS · auth</text>
+
+        <!-- S3 node -->
+        <rect x="510" y="340" width="160" height="76" rx="6" fill="#FFF8EC" stroke="#241C18" stroke-width="1.2"/>
+        <rect x="510" y="340" width="44" height="16" rx="2" fill="#241C18"/>
+        <text x="532" y="351" fill="#FFF8EC" font-size="8" font-family="'IBM Plex Mono', monospace" text-anchor="middle" letter-spacing="0.12em">STORE</text>
+        <text x="590" y="382" fill="#241C18" font-size="15" font-family="'Instrument Sans', sans-serif" font-weight="600" text-anchor="middle">S3 private bucket</text>
+        <text x="590" y="400" fill="#5C4D44" font-size="9" font-family="'IBM Plex Mono', monospace" text-anchor="middle">original audio · presigned</text>
+
+        <!-- Transcribe node -->
+        <rect x="760" y="174" width="170" height="64" rx="6" fill="#FFF8EC" stroke="#5C4D44" stroke-width="1.2"/>
+        <rect x="760" y="174" width="64" height="16" rx="2" fill="#5C4D44"/>
+        <text x="792" y="185" fill="#FFF8EC" font-size="8" font-family="'IBM Plex Mono', monospace" text-anchor="middle" letter-spacing="0.12em">AWS SVC</text>
+        <text x="845" y="214" fill="#241C18" font-size="14" font-family="'Instrument Sans', sans-serif" font-weight="600" text-anchor="middle">Amazon Transcribe</text>
+        <text x="845" y="230" fill="#5C4D44" font-size="9" font-family="'IBM Plex Mono', monospace" text-anchor="middle">word timestamps</text>
+
+        <!-- Nebius node -->
+        <rect x="760" y="338" width="170" height="64" rx="6" fill="#FFF8EC" stroke="#5C4D44" stroke-width="1.2"/>
+        <rect x="760" y="338" width="64" height="16" rx="2" fill="#5C4D44"/>
+        <text x="792" y="349" fill="#FFF8EC" font-size="8" font-family="'IBM Plex Mono', monospace" text-anchor="middle" letter-spacing="0.12em">EXTERNAL</text>
+        <text x="845" y="378" fill="#241C18" font-size="14" font-family="'Instrument Sans', sans-serif" font-weight="600" text-anchor="middle">Nebius TokenFactory</text>
+        <text x="845" y="394" fill="#5C4D44" font-size="9" font-family="'IBM Plex Mono', monospace" text-anchor="middle">embeddings · gate index only</text>
+
+        <!-- Legend -->
+        <line x1="300" y1="540" x2="340" y2="540" stroke="#5C4D44" stroke-width="1.4"/>
+        <text x="348" y="544" fill="#5C4D44" font-size="9" font-family="'IBM Plex Mono', monospace" letter-spacing="0.08em">REQUEST</text>
+        <line x1="430" y1="540" x2="470" y2="540" stroke="#5C4D44" stroke-width="1" stroke-dasharray="5,4"/>
+        <text x="478" y="544" fill="#5C4D44" font-size="9" font-family="'IBM Plex Mono', monospace" letter-spacing="0.08em">ASYNC / PLAYBACK</text>
+        <text x="660" y="544" fill="#B9372A" font-size="9" font-family="'IBM Plex Mono', monospace" letter-spacing="0.08em">FOCAL PATH: ASK → VERBATIM CLIP</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

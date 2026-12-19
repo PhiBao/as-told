@@ -53,3 +53,22 @@ $ aws sts get-caller-identity --output json
 ```
 
 Region: `us-east-1` (from `~/.aws/config`). The deployed app never uses these root credentials; it runs under its Amplify environment IAM role (T06).
+
+## Build command log (actual use during BUILD MODE)
+
+Fact. Commands run from the app folder (`/home/kiter/aws-amplify`) with AWS CLI 2.44.1; the Amplify skill's references were followed for each step (getting-started, deployment-deploy, backend-add/migrations, integration-overview/aws, backend-auth-*).
+
+| Date (UTC) | Command(s) | Outcome |
+|---|---|---|
+| 2026-12-16 | `aws amplifygen3 app list` | credentials verified, empty account |
+| 2026-12-16 | `aws amplifygen3 create --name as-told` | app + preview/production envs created; `amplify.jsonc` written |
+| 2026-12-16 | `aws amplifygen3 deploy` (preview, repeated through build) | first deploy 200; later deploys created backend `source-upload`, applied 2 migrations, Backend READY |
+| 2026-12-16 | `aws amplifygen3 local backend add`, `local migration create/apply`, `local db query`, `local gen-types`, `local run`/`local stop` | local stack verified; schema + RPC functions applied locally, then cloud via deploy |
+| 2026-12-16 | `aws amplifygen3 integration connect s3/bedrock ...`, `integration get`, `var set` (plain + `--secret` via stdin), `var download .env.local`, `env edit --role-arn ... --role-permissions-mode full` | preview integrations/vars/role configured (Bedrock integrations later disconnected/deleted Dec 18 per D27; S3 integration kept) |
+| 2026-12-16 | `aws amplifygen3 backend user create` (preview test users) | sign-in flows verified in browser |
+| 2026-12-18 | `aws amplifygen3 integration connect --name as-told-audio -e production`, production `var set` incl. Nebius secrets, `env edit --env production --role-arn ... --full` | production configured |
+| 2026-12-18 | `aws amplifygen3 deploy --env production` | production live at https://as-told.amplify.app (deployment q1dph8gurs), Backend READY on branch `production`, 2 migrations applied |
+| 2026-12-18/19 | `aws amplifygen3 db query --env preview/production` | demo flagging, eval/RLS verification queries, counts |
+| 2026-12-19 | `aws amplifygen3 backend user create --env preview` (RLS second user), `backend user create --env production` (owner) | isolation + seeding support |
+
+Production deploys were made only as part of the founder-approved Gate 2 task list (T20/T27), consistent with the skill's confirmation rule.
