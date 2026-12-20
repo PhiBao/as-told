@@ -171,6 +171,7 @@ export function CookMode({ view }: { view: ReadyRecipeView }) {
         </button>
         <button
           type="button"
+          data-testid="cook-next"
           className="btn btn-primary"
           style={{ minHeight: 56, flex: "1 1 160px" }}
           onClick={goNext}
